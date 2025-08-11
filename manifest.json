@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Axiom Discover Notifier",
+  "version": "2.1",
+  "description": "Scrapes top tokens and sends notifications to Telegram, Discord, and a custom backend.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://axiom.trade/discover",
+    "https://api.telegram.org/*",
+    "https://discord.com/api/webhooks/*",
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://axiom.trade/discover"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    },
+    "default_title": "Axiom Notifier"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  }
+}
